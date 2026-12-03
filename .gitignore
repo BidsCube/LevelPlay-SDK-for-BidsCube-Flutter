@@ -15,3 +15,4 @@ android/build/
 ios/Pods/
 ios/.symlinks/
 ios/Flutter/Generated.xcconfig
+flutter_levelplay_audit.txt

@@ -1,5 +1,5 @@
 group = "com.bidscube.levelplay.flutter"
-version = "2.0.0"
+version = "1.0.5"
 
 buildscript {
     ext.kotlin_version = "1.9.22"
@@ -29,6 +29,7 @@ android {
     compileSdk = 35
     defaultConfig {
         minSdk = 24
+        consumerProguardFiles "consumer-rules.pro"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -44,5 +45,9 @@ android {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
-    implementation "com.bidscube:levelplay-bidscube-adapter:1.1.0"
+    // Versioned adapter from LevelPlay-SDK-for-BidsCube-Android. Do not vendor adapter sources.
+    implementation "com.bidscube:levelplay-bidscube-adapter:1.2.13"
+    // Align with the adapter's mediation SDK. compileOnly so the host
+    // (unity_levelplay_mediation) supplies the runtime artifact.
+    compileOnly "com.unity3d.ads-mediation:mediation-sdk:9.2.0"
 }

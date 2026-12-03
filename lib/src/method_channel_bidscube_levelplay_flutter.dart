@@ -10,55 +10,69 @@ class MethodChannelBidscubeLevelPlayFlutter
 
   @override
   Future<void> initialize(BidscubeLevelPlayConfig config) async {
-    await _channel.invokeMethod<void>('initialize', config.toMap());
+    await _invoke<void>('initialize', config.toMap());
   }
 
   @override
   Future<void> setUserId(String? userId) async {
-    await _channel.invokeMethod<void>('setUserId', {'userId': userId});
+    await _invoke<void>('setUserId', {'userId': userId});
   }
 
   @override
   Future<String?> getUserId() async {
-    return _channel.invokeMethod<String?>('getUserId');
+    return _invoke<String>('getUserId');
   }
 
   @override
   Future<bool> isInitialized() async {
-    final value = await _channel.invokeMethod<bool>('isInitialized');
+    final value = await _invoke<bool>('isInitialized');
     return value ?? false;
   }
 
   @override
   Future<void> cleanup() async {
-    await _channel.invokeMethod<void>('cleanup');
+    await _invoke<void>('cleanup');
   }
 
   @override
   Future<void> setVideoFullscreenPolicy(
     LevelPlayVideoFullscreenPolicy policy,
   ) async {
-    await _channel.invokeMethod<void>('setVideoFullscreenPolicy', {
+    await _invoke<void>('setVideoFullscreenPolicy', {
       'policy': policy.stableString,
     });
   }
 
   @override
   Future<LevelPlayVideoFullscreenPolicy> getVideoFullscreenPolicy() async {
-    final value =
-        await _channel.invokeMethod<String>('getVideoFullscreenPolicy');
+    final value = await _invoke<String>('getVideoFullscreenPolicy');
     return LevelPlayVideoFullscreenPolicyX.fromStableString(value);
   }
 
   @override
   Future<String> getNativeSdkVersion() async {
-    final version = await _channel.invokeMethod<String>('getNativeSdkVersion');
+    final version = await _invoke<String>('getNativeSdkVersion');
     return version ?? 'unknown';
   }
 
   @override
   Future<String> getAdapterVersion() async {
-    final version = await _channel.invokeMethod<String>('getAdapterVersion');
+    final version = await _invoke<String>('getAdapterVersion');
     return version ?? 'unknown';
+  }
+
+  /// Missing plugin (desktop/web/tests) returns null.
+  /// Native [PlatformException] becomes [StateError] so callers do not depend
+  /// on the Flutter services layer.
+  Future<T?> _invoke<T>(String method, [Object? arguments]) async {
+    try {
+      return await _channel.invokeMethod<T>(method, arguments);
+    } on MissingPluginException {
+      return null;
+    } on PlatformException catch (error) {
+      throw StateError(
+        error.message ?? '${error.code}: $method failed',
+      );
+    }
   }
 }

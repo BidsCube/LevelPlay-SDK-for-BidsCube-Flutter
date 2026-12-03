@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.5] - 2026-12-03
+
+### Fixed
+
+- Android library `version` now matches `pubspec.yaml` (was `2.0.0`).
+- Android depends on published `com.bidscube:levelplay-bidscube-adapter:1.2.13` and `compileOnly` `mediation-sdk:9.2.0`. No vendored adapter sources or AARs.
+- iOS pod depends on `LevelPlayMediationBidscubeAdapter` `1.1.0` and `IronSourceSDK` `9.3.0.0`. Deployment target is iOS 14.0, matching the adapter.
+- Consumer ProGuard keeps only the LevelPlay custom-adapter entry points and this plugin class.
+- `PrivacyInfo.xcprivacy` is bundled with the iOS plugin.
+- `MethodChannel` calls catch `MissingPluginException` and `PlatformException`.
+
+### Added
+
+- README compatibility matrix: Flutter plugin, LevelPlay Flutter SDK, Android/iOS adapters, and core SDK.
+- MethodChannel unit tests.
+
 ## 1.0.4
 
 ### Added

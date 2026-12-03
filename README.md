@@ -34,6 +34,27 @@ Bidscube LevelPlay custom adapter
 Bidscube native SDK
 ```
 
+## Compatibility
+
+| Layer | Version |
+|-------|---------|
+| This Flutter plugin | **1.0.5** |
+| Dart | `>=3.5.0 <4.0.0` |
+| Flutter | `>=3.19.0` |
+| LevelPlay Flutter SDK (`unity_levelplay_mediation`) | `^9.2.0` |
+| Android adapter | `com.bidscube:levelplay-bidscube-adapter:1.2.13` |
+| Android core SDK (transitive) | `com.bidscube:bidscube-sdk-full-video:1.2.13` |
+| Android mediation SDK | `com.unity3d.ads-mediation:mediation-sdk:9.2.0` (`compileOnly`; the host supplies it) |
+| Android `minSdk` / JDK | **24** / **17** |
+| iOS adapter | `LevelPlayMediationBidscubeAdapter` **1.1.0** |
+| iOS core SDK (via adapter) | `bidscubeSdk` **1.2.13** |
+| iOS IronSource | `IronSourceSDK` **9.3.0.0** |
+| iOS deployment target | **14.0** |
+
+Android and iOS adapter version numbers are independent release trains. This plugin does not vendor adapter or core SDK sources.
+
+There is no `example/` app in this package. Load/show QA lives in the sibling `BidscubeFlutterLevelPlayTestApp`.
+
 ## Installation
 
 ```yaml
@@ -42,7 +63,7 @@ dependencies:
   bidscube_levelplay_flutter:
     git:
       url: https://github.com/BidsCube/LevelPlay-SDK-for-BidsCube-Flutter.git
-      ref: v1.0.4
+      ref: v1.0.5
 ```
 
 Or path / pub.dev when published:
@@ -50,7 +71,7 @@ Or path / pub.dev when published:
 ```yaml
 dependencies:
   unity_levelplay_mediation: ^9.2.0
-  bidscube_levelplay_flutter: ^1.0.4
+  bidscube_levelplay_flutter: ^1.0.5
 ```
 
 ### Android
@@ -58,22 +79,24 @@ dependencies:
 This plugin adds:
 
 ```gradle
-implementation "com.bidscube:levelplay-bidscube-adapter:1.1.0"
+implementation "com.bidscube:levelplay-bidscube-adapter:1.2.13"
+compileOnly "com.unity3d.ads-mediation:mediation-sdk:9.2.0"
 ```
 
-The adapter pulls `com.bidscube:bidscube-sdk-full-video` **1.2.12** transitively (Android TV fullscreen contract included).
+The adapter pulls `com.bidscube:bidscube-sdk-full-video` **1.2.13** transitively (Android TV fullscreen contract included).
 
-**Host app must add LevelPlay / IronSource mediation SDK separately** (via `unity_levelplay_mediation` and your LevelPlay dashboard setup).
+**Host app must add LevelPlay / IronSource mediation SDK separately** (via `unity_levelplay_mediation` and your LevelPlay dashboard setup). `minSdk` **24**, Java **17**.
 
 ### iOS
 
 This plugin's podspec adds:
 
 ```ruby
-s.dependency 'LevelPlayMediationBidscubeAdapter', '~> 1.0.2'
+s.dependency 'LevelPlayMediationBidscubeAdapter', '1.1.0'
+s.dependency 'IronSourceSDK', '9.3.0.0'
 ```
 
-`BidscubeSDK` and `IronSourceSDK` come from the adapter podspec. Use CocoaPods integration in the host app.
+Deployment target is iOS **14.0**. The plugin bundles `PrivacyInfo.xcprivacy`. Use CocoaPods in the host app.
 
 ## Usage
 

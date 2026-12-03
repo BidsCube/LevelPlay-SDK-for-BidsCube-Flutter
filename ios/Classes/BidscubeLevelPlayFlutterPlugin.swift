@@ -3,6 +3,7 @@ import Flutter
 import LevelPlayMediationBidscubeAdapter
 import UIKit
 
+@objc(BidscubeLevelPlayFlutterPlugin)
 public class BidscubeLevelPlayFlutterPlugin: NSObject, FlutterPlugin {
   public static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(
