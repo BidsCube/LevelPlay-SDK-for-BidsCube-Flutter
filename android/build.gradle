@@ -1,5 +1,5 @@
 group = "com.bidscube.levelplay.flutter"
-version = "1.0.5"
+version = "1.2.13"
 
 buildscript {
     ext.kotlin_version = "1.9.22"

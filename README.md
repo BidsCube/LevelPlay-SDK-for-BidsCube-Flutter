@@ -38,7 +38,7 @@ Bidscube native SDK
 
 | Layer | Version |
 |-------|---------|
-| This Flutter plugin | **1.0.5** |
+| This Flutter plugin | **1.2.13** |
 | Dart | `>=3.5.0 <4.0.0` |
 | Flutter | `>=3.19.0` |
 | LevelPlay Flutter SDK (`unity_levelplay_mediation`) | `^9.2.0` |
@@ -63,7 +63,7 @@ dependencies:
   bidscube_levelplay_flutter:
     git:
       url: https://github.com/BidsCube/LevelPlay-SDK-for-BidsCube-Flutter.git
-      ref: v1.0.5
+      ref: v1.2.13
 ```
 
 Or path / pub.dev when published:
@@ -71,7 +71,7 @@ Or path / pub.dev when published:
 ```yaml
 dependencies:
   unity_levelplay_mediation: ^9.2.0
-  bidscube_levelplay_flutter: ^1.0.5
+  bidscube_levelplay_flutter: ^1.2.13
 ```
 
 ### Android
